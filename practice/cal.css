@@ -1,0 +1,104 @@
+/* Reset some default browser styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+#main {
+  background: #fff;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  width: 280px;
+}
+
+#display {
+  width: 100%;
+  height: 60px;
+  text-align: right;
+  font-size: 24px;
+  border: none;
+  background: #f3f3f3;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+button {
+  flex: 1;
+  margin: 5px;
+  padding: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Number buttons */
+.btn {
+  background: #e0e0e0;
+}
+
+.btn:hover {
+  background: #d5d5d5;
+}
+
+/* Operator buttons (+, -, *, /) */
+.btn[data-value="/"],
+.btn[data-value="*"],
+.btn[data-value="-"],
+.btn[data-value="+"] {
+  background: #f9a825;
+  color: #fff;
+}
+
+.btn[data-value="/"]:hover,
+.btn[data-value="*"]:hover,
+.btn[data-value="-"]:hover,
+.btn[data-value="+"]:hover {
+  background: #f57f17;
+}
+
+/* Clear button */
+#clear {
+  background: #e53935;
+  color: #fff;
+}
+
+#clear:hover {
+  background: #c62828;
+}
+
+/* Equals button */
+#equals {
+  background: #43a047;
+  color: #fff;
+}
+
+#equals:hover {
+  background: #2e7d32;
+}
+
+/* Wide button (0 button) */
+.btn-wide {
+  flex: 2;
+}

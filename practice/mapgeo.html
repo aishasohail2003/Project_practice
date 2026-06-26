@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Leaflet + OpenStreetMap Current Location</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS without integrity -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <style>
+    #map {
+      height: 400px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Current Location on Leaflet + OpenStreetMap</h2>
+<button onclick="locateUser()">Show My Location</button>
+<div id="map"></div>
+
+<!-- Leaflet JS without integrity -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  // Initialize map centered roughly at the world center
+  const map = L.map('map').setView([20, 0], 2);
+
+  // Add OpenStreetMap tiles
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+
+  // Function to get user location and show on map
+  function locateUser() {
+    if (!navigator.geolocation) {
+      alert('Geolocation is not supported by your browser');
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+
+        // Set map view to user's location with zoom level 15
+        map.setView([lat, lon], 15);
+
+        // Add marker at user's location
+        L.marker([lat, lon])
+          .addTo(map)
+          .bindPopup('You are here!')
+          .openPopup();
+      },
+      () => {
+        alert('Unable to retrieve your location');
+      }
+    );
+  }
+</script>
+
+</body>
+</html>

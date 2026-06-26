@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        img{
+            width: 100px;
+            height: 100px;
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>
+        Fruit List
+    </h2>
+    <div>
+        <img src="apple.jpeg" alt="apple">
+        <button onclick="addItem('Apple')">Add Apple</button>
+    </div>
+    <div>
+        <img src="banana.png" alt="banana">
+        <button onclick="addItem('banana')">Add Banana</button>
+    </div>
+    <div>
+        <img src="orange.jpg" alt="orange">
+        <button onclick="addItem('orange')">Add Orange</button>
+    </div>
+    <br>
+    <button onclick="showCart()">Show Cart Items</button>
+
+
+    <script>
+        function addItem(itemName){
+           let items =  sessionStorage.getItem("cartItem"); //apple//banana
+           let itemArr;
+            //agr item mai kuch hai to use array mai lao with , seprated
+           if(items){
+            itemArr = items.split(",");
+           }
+           //agr item empty hai to ek empty array bna do
+           else{
+            itemArr = [];
+           }
+           if(!itemArr.includes(itemName)){
+            itemArr.push(itemName);
+            sessionStorage.setItem("cartItem",itemArr.join(","));
+            alert("items Names: "+itemArr);
+           }
+          else{
+            alert("item already exist");
+          }
+           
+        }
+
+        function showCart(){
+            let items =  sessionStorage.getItem("cartItem");
+            if(items){
+                itemArr = items.split(",");
+                alert("Cart items"+itemArr.join(","));
+            }
+            else{
+                alert("Cart is empty");
+            } 
+        }
+    </script>
+</body>
+</html>
